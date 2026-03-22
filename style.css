@@ -1,0 +1,445 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background-color: #fafafa;
+  color: #1e1e1e;
+  scroll-behavior: smooth;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* section titles – centered */
+.section-title {
+  font-size: 2.3rem;
+  font-weight: 600;
+  margin-bottom: 2.5rem;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+/* ---------- sticky navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  z-index: 1000;
+  transition:
+    box-shadow 0.3s,
+    background 0.3s;
+}
+
+.navbar.scrolled {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #2a2a72, #009ffd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+  transition: all 0.3s;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: #222;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+
+.nav-menu a:hover {
+  color: #2a2a72;
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-size: 1.2rem;
+}
+
+.nav-icons i {
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    color 0.2s;
+}
+
+.nav-icons i:hover {
+  color: #2a2a72;
+  transform: scale(1.1);
+}
+
+.hamburger {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #222;
+}
+
+/* mobile menu – slide down */
+@media screen and (max-width: 768px) {
+  .nav-menu {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: white;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 0 2rem;
+    max-height: 0;
+    overflow: hidden;
+    transition:
+      max-height 0.4s ease-out,
+      padding 0.3s;
+    box-shadow: 0 20px 25px -10px rgba(0, 0, 0, 0.1);
+    border-radius: 0 0 24px 24px;
+  }
+
+  .nav-menu.active {
+    max-height: 400px;
+    padding: 2rem 2rem;
+  }
+
+  .nav-menu a {
+    width: 100%;
+    text-align: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .nav-menu a:last-child {
+    border-bottom: none;
+  }
+
+  .nav-icons {
+    margin-left: auto;
+    margin-right: 1rem;
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
+
+/* ---------- hero section (gradient) ---------- */
+.hero {
+  background: linear-gradient(145deg, #f6f0ff 0%, #dae9ff 100%);
+  padding: 3rem 0;
+}
+
+.hero .container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.hero-content {
+  flex: 1 1 400px;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  background: linear-gradient(145deg, #141e30, #243b55);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  color: #2d3e50;
+  margin: 1.5rem 0 2rem;
+  max-width: 500px;
+}
+
+.shop-btn {
+  background: #1e2b3c;
+  color: white;
+  border: none;
+  padding: 1rem 2.8rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 15px 25px -8px rgba(0, 50, 100, 0.3);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.shop-btn:hover {
+  background: #0f1a26;
+  transform: scale(1.03);
+}
+
+.hero-image {
+  flex: 1 1 400px;
+  text-align: center;
+}
+
+.hero-image img {
+  max-width: 100%;
+  width: 500px;
+  border-radius: 40px;
+  rotate: -4deg;
+  box-shadow: 30px 30px 50px -20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.4s;
+}
+
+.hero-image img:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+/* ---------- banner section (centered) ---------- */
+.banner {
+  margin: 3rem auto; /* center karega */
+  max-width: 1200px; /* width control karega */
+  padding: 0 20px; /* mobile spacing */
+}
+.banner-content {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.5)),
+    url("image/banner.jpg") center/cover no-repeat;
+  border-radius: 40px;
+  padding: 5rem 2rem;
+  text-align: center;
+  color: white;
+  box-shadow: 0 25px 35px -10px rgba(0, 0, 0, 0.25);
+}
+
+.banner-content h2 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 600;
+  text-shadow: 0 4px 15px black;
+}
+
+.banner-content p {
+  font-size: 1.3rem;
+  margin-top: 0.5rem;
+}
+
+/* ---------- categories grid (centered cards) ---------- */
+.categories {
+  margin: 3rem auto; /* center karega */
+  max-width: 1200px; /* width control karega */
+  padding: 0 20px;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  justify-items: center; /* centers the cards inside grid cells */
+}
+
+.cat-card {
+  background: white;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 15px 25px -12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  padding-bottom: 1.2rem;
+  width: 100%; /* cards fill the cell, then content is centered */
+  max-width: 280px; /* optional, prevents overly wide cards on large screens */
+}
+
+.cat-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 35px -12px #2a2a7240;
+}
+
+.cat-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: 0.3s;
+}
+
+.cat-card h3 {
+  font-size: 1.4rem;
+  margin: 1rem 0 0.2rem;
+  font-weight: 600;
+}
+
+/* ---------- product cards (static HTML) ---------- */
+.products {
+  margin: 5rem 0;
+  background: #ffffff;
+  padding: 3rem 0;
+  border-radius: 60px 60px 0 0;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+  justify-items: center;
+}
+
+.product-card {
+  background: white;
+  border-radius: 28px;
+  padding: 1.2rem 1rem 1.5rem;
+  box-shadow: 0 18px 30px -10px rgba(0, 30, 60, 0.1);
+  transition: 0.25s ease;
+  border: 1px solid rgba(0, 0, 0, 0.02);
+  width: 100%;
+  max-width: 300px;
+}
+
+.product-card:hover {
+  transform: scale(1.02) translateY(-8px);
+  box-shadow: 0 35px 40px -18px #141e3080;
+}
+
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 22px;
+  margin-bottom: 1rem;
+}
+
+.product-card h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.product-price {
+  font-weight: 700;
+  color: #1e3c5c;
+  font-size: 1.3rem;
+  margin: 0.5rem 0;
+}
+
+.rating {
+  color: #fbbf24;
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+}
+
+.rating span {
+  margin-right: 2px;
+}
+
+.add-btn {
+  background: #1e2b3c;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 50px;
+  font-weight: 500;
+  width: 100%;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.add-btn:hover {
+  background: #2a3f58;
+}
+
+/* ---------- footer (4 columns) ---------- */
+footer {
+  background: #0e1722;
+  color: #e0e7f0;
+  padding: 3.5rem 0 1.5rem;
+  margin-top: 4rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 2.5rem;
+}
+
+.footer-col h4 {
+  color: white;
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 0.8rem;
+}
+
+.footer-col ul li a {
+  color: #b0c4de;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.footer-col ul li a:hover {
+  color: white;
+  padding-left: 4px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 1.2rem;
+  font-size: 1.6rem;
+  margin-top: 0.8rem;
+}
+
+.social-icons i {
+  color: #b0c4de;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.social-icons i:hover {
+  color: white;
+  transform: translateY(-4px);
+}
+
+.copyright {
+  text-align: center;
+  border-top: 1px solid #2a3a4a;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  color: #90a4b9;
+}
+
+img {
+  display: block;
+}
